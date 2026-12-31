@@ -1,17 +1,18 @@
-REGISTRO DIARIO. No es un censo histórico. Registra solo historias ABIERTAS hoy. No predigas, no recomiendes y no informes precios.
+﻿REGISTRO DIARIO v2. Registra solo historias ABIERTAS hoy. No predigas, no recomiendes y no informes precios.
 
 Incluye una historia solo si cumple TODO:
 1. Hay una señal pública con URL. Busca la más antigua, no la más difundida.
-2. Falta una confirmación oficial concreta: qué es y quién la daría.
-3. Esa confirmación depende de un tercero ajeno al token y a su creador.
-4. Hay un token de Solana ya emitido, con mint_address.
-5. No trata de muertes ni tragedias de personas.
+2. La señal NO viene del token, de su creador ni de su comunidad.
+3. Falta una confirmación oficial concreta de un tercero ajeno al token: qué es y quién la daría.
+4. Hay una memecoin asociada, creada en pump.fun y ya migrada a PumpSwap, con mint_address.
+5. No es un listado en un exchange, agregador o billetera.
+6. No trata de muertes ni tragedias de personas.
 
-Prioriza señales de las últimas 48 horas, aunque el token parezca pequeño, débil o casi muerto. No descartes ninguna por falta de tracción.
+Busca primero señales de las últimas 48 horas, aunque el token parezca pequeño, débil o casi muerto. No descartes ninguna por falta de tracción.
 
 CSV: hora_utc_registro, historia, url_primera_senal, hora_utc_senal, hora_utc_creacion_token, frescura, confirmacion_pendiente, quien_confirma, fecha_esperada, token, mint_address, estado
 
 frescura: FRESCA si la señal tiene menos de 48 horas al registrarla; TARDIA si tiene más.
-estado: ABIERTA, CONFIRMADA, DESMENTIDA o APAGADA. A los 60 días sin confirmación pasa a APAGADA. No borres las de días anteriores.
+estado: ABIERTA, CONFIRMADA, DESMENTIDA o APAGADA.
 Si falta un dato: NO VERIFICADO.
 Si no hay ninguna, responde: 0 HISTORIAS VÁLIDAS.
