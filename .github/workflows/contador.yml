@@ -1,0 +1,52 @@
+name: contador-h1
+
+on:
+  schedule:
+    # Cada 30 min, lejos de la hora en punto, que es cuando GitHub más se retrasa.
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "check prueba las fuentes sin escribir; run cuenta"
+        type: choice
+        options: [check, run]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contador-h1
+  cancel-in-progress: false
+
+jobs:
+  contar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MODO: ${{ inputs.modo || 'run' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Contar
+        env:
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+        run: python3 contador.py "$MODO"
+
+      - name: Reporte
+        if: always() && env.MODO == 'run'
+        run: python3 contador.py report
+
+      - name: Guardar datos
+        if: always() && env.MODO == 'run'
+        run: |
+          git config user.name "contador-h1"
+          git config user.email "contador-h1@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "datos $(date -u +%Y-%m-%dT%H:%MZ)"
+          for intento in 1 2 3; do
+            git push -q && exit 0
+            git pull -q --rebase
+          done
+          exit 1

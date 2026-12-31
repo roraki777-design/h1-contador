@@ -1,0 +1,2 @@
+hora_utc_registro,historia,senal_original,fecha_senal,pool_creado_utc,frescura,confirmacion_pendiente,quien_confirma,fecha_esperada,vence,token,mint_address,par,estado,notas
+2026-12-31T12:36:00Z,Pilly: diseño UK 6575016 de Baton,registro UK IPO,2026-12-19,2026-12-21T23:56:47Z,TARDIA,presentación oficial como mascota,Pump.fun / Baton,NO CONFIRMADA,2027-03-01,Pilly,5b5prUum7FHfEhbsAkv2Y5SLxNu8xsg9p6PNhJ2kpump,PUMP,ABIERTA,"No cuenta para la meta de 10: entró 12 días después de la señal (sesgo de supervivencia). Se evalúa solo desde la hora de registro. Independencia parcial."
