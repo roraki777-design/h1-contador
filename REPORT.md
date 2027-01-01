@@ -9,4 +9,4 @@ Todavía no hay días completos. El primero y el último día nunca cuentan.
 | Día UTC | Graduados | Captura | ≥$50,000 | Máx. limpios | Sin dato | Parciales | Completo |
 |---|---|---|---|---|---|---|---|
 | 2026-12-31 | 467 | 21% | 0 | 0 | 0 | 0 | no |
-| 2027-01-01 | 63 | 0% | 0 | 0 | 0 | 0 | no |
+| 2027-01-01 | 211 | 13% | 3 | 3 | 0 | 0 | no |
